@@ -871,7 +871,7 @@ def synthesize_flow_card_package(raw_key, pillar_choice="ALL", flow_style_choice
 # ---------------------------------------------------------
 def process_uploaded_flow_image(
     pil_img,
-    bottom_crop_pct=0.0,
+    bottom_crop_pct=0.095,
     right_crop_pct=0.0,
     clean_br_corner=True,
     logo_path=None,
@@ -884,6 +884,20 @@ def process_uploaded_flow_image(
     im = pil_img.convert("RGBA")
     w, h = im.size
 
+    # Step A: Clean the exact bottom-right Flow sparkle zone (x: 89%..98%, y: 89%..98%) BEFORE cropping or logo stamping
+    if clean_br_corner:
+        x0 = int(w * 0.89)
+        y0 = int(h * 0.89)
+        x1 = int(w * 0.985)
+        y1 = int(h * 0.985)
+        pw = x1 - x0
+        ph = y1 - y0
+        if pw > 10 and ph > 10 and y0 - ph > 0:
+            # Sample clean background strip directly above the sparkle and flip vertically for seamless texture match
+            above_patch = im.crop((x0, y0 - ph, x1, y0)).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+            im.paste(above_patch, (x0, y0))
+
+    # Step B: Trim bottom edge (never crop right edge by default so right-aligned headline text stays 100% intact)
     if bottom_crop_pct > 0 or right_crop_pct > 0:
         new_w = int(w * (1.0 - max(0.0, min(0.25, right_crop_pct))))
         new_h = int(h * (1.0 - max(0.0, min(0.30, bottom_crop_pct))))
@@ -893,16 +907,6 @@ def process_uploaded_flow_image(
     target_w = 1440
     target_h = int(round(target_w * (h / float(w))))
     im = im.resize((target_w, target_h), Image.Resampling.LANCZOS)
-
-    # Zero-crop bottom-right sparkle removal: sample clean background patch just left of the sparkle & blend smoothly
-    if clean_br_corner and bottom_crop_pct == 0:
-        patch_w = int(target_w * 0.11)
-        patch_h = int(target_h * 0.11)
-        src_box = (target_w - patch_w * 2 - 12, target_h - patch_h, target_w - patch_w - 12, target_h)
-        dst_box = (target_w - patch_w, target_h - patch_h)
-        if src_box[0] > 0 and src_box[1] > 0:
-            clean_patch = im.crop(src_box).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-            im.paste(clean_patch, dst_box)
 
     if logo_path and os.path.exists(logo_path) and logo_pos != "None":
         try:
@@ -1187,8 +1191,8 @@ if not st.session_state.get("just_locked_cycle", False) and "active_flow_card" i
 
     col_cr1, col_cr2, col_cr3 = st.columns(3)
     with col_cr1:
-        wm_crop_pct = st.slider("Bottom Crop %", min_value=0.0, max_value=20.0, value=12.0, step=0.5, help="Crops the bottom edge/watermark zone without affecting top text.")
-        right_crop_pct = st.slider("Right Edge Crop %", min_value=0.0, max_value=12.0, value=3.0, step=0.5, help="Trims right-edge corner sparkles cleanly.")
+        wm_crop_pct = st.slider("Bottom Crop %", min_value=0.0, max_value=20.0, value=9.5, step=0.5, help="Crops the bottom edge/watermark zone without affecting top text.")
+        right_crop_pct = st.slider("Right Edge Crop %", min_value=0.0, max_value=12.0, value=0.0, step=0.5, help="Trims right-edge corner sparkles cleanly.")
     with col_cr2:
         logo_pos_choice = st.selectbox("Brand Logo Placement", ["Bottom-Right (Covers Sparkle)", "Top-Right", "Top-Left", "Bottom-Left", "None"])
         clean_corner_on = st.checkbox("✨ Extra Corner Blend", value=True, help="Blends adjacent clean background over any remaining bottom-right mark.")
