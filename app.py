@@ -260,7 +260,7 @@ def get_next_post_date():
     return now_ist.date().strftime("%Y-%m-%d")
 
 # ---------------------------------------------------------
-# 3. 28 DISTINCT FULL-BLEED 4:3 GOOGLE FLOW STYLES, 6 PALETTES & LEADERS
+# 3. 8 DISTINCT FULL-BLEED 4:3 GOOGLE FLOW STYLES, 6 PALETTES & LEADERS
 # ---------------------------------------------------------
 PILLAR_DEFINITIONS = {
     "ALL": "🎲 Smart AI Rotation (All 5 Pillars)",
@@ -413,7 +413,6 @@ FLOW_VISUAL_STYLES = {
         "art_spec": "full-bleed long-exposure photograph of a lone silhouette standing on a dark ridge beneath a crystal-clear Milky Way night sky"
     }
 }
-
 COLOR_PALETTES = {
     "IMPERIAL_GOLD":  {"label": "👑 Imperial Gold & Obsidian",   "desc": "radiant imperial gold and crisp ivory-white lettering against deep obsidian shadows"},
     "GLACIAL_ICE":    {"label": "❄️ Glacial Cyan & Steel",       "desc": "frost glacial cyan and pure white lettering against cool steel-blue shadows"},
@@ -441,6 +440,201 @@ LEADER_PRINCIPLES = [
     {"leader": "Socrates",           "era": "Ancient Greece",          "principle": "When someone loses a fair argument, personal insults become their last refuge."}
 ]
 
+
+USED_FLOW_STORIES_PATH = os.path.join(DATA_DIR, "used_flow_stories.json")
+
+FLOW_UNIQUE_OVERLAY_HOOKS = [
+    "NOBODY SAW THE QUIET WORK",
+    "THE COST OF BEING LIKED",
+    "WHY I STOPPED EXPLAINING",
+    "SILENCE SAVED MY PEACE",
+    "WHAT PRESSURE REVEALS",
+    "THE LESSON AGE TAUGHT ME",
+    "STOP EXPLAINING YOURSELF",
+    "QUIET MOVES WIN LATE",
+    "WHO STAYS WHEN IT RAINS",
+    "THE PAUSE THAT SAVED ME",
+    "OUTGROWING OLD ROOMS",
+    "REAL WEALTH IS CALM",
+    "DON'T TAKE THE BAIT",
+    "THE SECOND ARROW HURTS",
+    "WHEN WALKING AWAY WINS",
+    "BUILT IN PRIVATE HOURS",
+    "WHY I GUARD MY TIME",
+    "CALM IS REAL POWER",
+    "STOP CHASING APPLAUSE",
+    "THE HABIT THAT CHANGED ME",
+    "WHAT I WISH I KNEW AT 30",
+    "SMALL LEAKS SINK SHIPS",
+    "YOUR FUTURE SELF WATCHES",
+    "RESPECT NEEDS BOUNDARIES",
+    "LET RESULTS TALK FIRST",
+    "PEACE OVER PROVING POINTS",
+    "THE STRENGTH OF RESTRAINT",
+    "NOT EVERY FIGHT IS YOURS",
+    "CHOOSE YOUR CIRCLE WISELY",
+    "STEADY BEATS FLASHY",
+    "MASTER YOUR REACTION",
+    "PROTECT YOUR ATTENTION"
+]
+
+_FLOW_PERSONAL_OPENERS = [
+    "There was a stretch a few years back where I kept chasing approval and wondering why I felt drained.",
+    "I still remember how much mental energy I wasted trying to look put-together when things felt messy.",
+    "For a long time I treated every small friction like an emergency that needed an immediate reply.",
+    "It took me years to notice that being busy with noise is not the same as moving forward.",
+    "I used to think speaking up right away meant strength, until silence taught me better.",
+    "One lesson I learned the hard way is that loud certainty rarely survives real pressure.",
+    "Looking back at my own missteps, the biggest cost was reacting before I actually understood.",
+    "I used to measure progress by how full my day looked instead of how steady my mind felt.",
+    "There came a point where I got tired of carrying frustration home long after the moment passed.",
+    "I learned early that people show you their real weight when plans stop going smoothly.",
+    "In my thirties I said yes to almost every request just to avoid awkwardness, and it cost me years of focus.",
+    "I spent too many nights replaying conversations in my head that the other person forgot five minutes later.",
+    "There was a season when my bank account looked fine on the surface, yet my stress was quietly running the show.",
+    "I used to announce every goal before I started, then wonder why my energy faded halfway through.",
+    "The hardest habit I ever broke was trying to convince people who had already decided to misunderstand me.",
+    "For years I mistook exhaustion for dedication until my body forced me to rethink how I lived.",
+    "I once thought a strong man had to have an answer for every jab, until I saw how much power stays in restraint.",
+    "It took a few rough seasons for me to realize that peace is built by what you refuse to tolerate.",
+    "When I stopped explaining my standards to people who never kept theirs, my life got noticeably quieter.",
+    "I used to rush decisions just to get relief from uncertainty, and I paid for that impatience every time.",
+    "A turning point in my life came when I realized nobody else was coming to guard my time for me.",
+    "I spent years worrying about looking behind, only to discover that steady pace beats frantic speed.",
+    "The older I get, the less impressed I am by loud promises and the more I trust quiet follow-through.",
+    "There was a time I kept toxic company out of habit, thinking loyalty meant tolerating disrespect."
+]
+
+_FLOW_PERSONAL_PIVOTS = [
+    "Everything shifted when I started slowing down before reacting.",
+    "That changed the day I stopped defending every passing opinion.",
+    "The real turn happened when I chose quiet consistency over proving a point.",
+    "I started seeing things differently once I gave myself room to pause.",
+    "Things began to settle when I focused on what I could actually influence.",
+    "A quiet shift happened when I stopped taking every sharp word personally.",
+    "My whole week changed once I started protecting my mornings before checking messages.",
+    "I finally felt lighter the day I let people believe whatever they wanted without chasing them.",
+    "Things turned around when I started keeping my plans private until the work was done.",
+    "I found real footing when I began treating my energy like a finite budget.",
+    "The breakthrough came when I asked whether a problem would still matter five years from now.",
+    "My perspective changed the moment I chose self-respect over being liked in every room.",
+    "Everything got simpler once I stopped arguing with people who love drama.",
+    "I noticed real progress the month I focused on small daily habits instead of dramatic leaps."
+]
+
+_FLOW_PERSONAL_CLOSINGS = [
+    "Keep your own ground steady and let your actions do the quiet talking.",
+    "Protect your attention first, and the rest becomes much easier to carry.",
+    "Real composure shows up when nothing around you is calm.",
+    "You do not have to win every argument to keep your peace intact.",
+    "Steady steps in quiet hours build a strength no one can take from you.",
+    "Guard your peace like an asset, because once you give it away it is hard to buy back.",
+    "The people who truly belong in your circle never require you to shrink your standards.",
+    "Build quietly today so your future self has room to breathe.",
+    "Calm restraint is rarely loud, yet it commands every room it enters.",
+    "Let time sort out what your words never could.",
+    "Your discipline in ordinary weeks decides how you stand when life tests you.",
+    "Walk away clean when a table no longer serves respect."
+]
+
+_FLOW_PERSONAL_QUESTIONS = [
+    "What is one habit you had to let go of before things felt calmer for you?",
+    "When did stepping back quietly save you from a needless clash?",
+    "What helped you stop taking everyday pressure so personally?",
+    "Which small daily choice has made the biggest difference in your peace of mind?",
+    "What lesson from your own experience do you wish you had learned ten years sooner?",
+    "How do you protect your focus when everything around you feels urgent?",
+    "What boundary did you set that immediately improved your self-respect?",
+    "When did keeping your plans private help you finish something important?",
+    "What is one thing you stopped explaining to other people as you got older?",
+    "How do you reset your mind after a frustrating conversation?",
+    "What daily routine keeps you grounded during stressful weeks?",
+    "Which piece of advice only made sense to you after living through it?"
+]
+
+def _norm_flow_key(txt):
+    return re.sub(r"[^a-z0-9]+", " ", str(txt or "").lower()).strip()
+
+def _load_used_flow_stories():
+    if os.path.exists(USED_FLOW_STORIES_PATH):
+        try:
+            with open(USED_FLOW_STORIES_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, list):
+                    return data
+        except Exception:
+            pass
+    return []
+
+def _is_flow_story_too_similar(story_txt, hook_txt=""):
+    ns = _norm_flow_key(story_txt)
+    nh = _norm_flow_key(hook_txt)
+    if not ns:
+        return False
+    ws = set(ns.split())
+    for item in _load_used_flow_stories():
+        pn = item.get("norm_story", "")
+        if not pn:
+            continue
+        if pn == ns or (len(ns) > 65 and pn[:85] == ns[:85]):
+            return True
+        wp = set(pn.split())
+        if ws and wp and (len(ws & wp) / float(len(ws | wp))) >= 0.52:
+            return True
+    recent_ov = {_norm_flow_key(x) for x in db.get("used_thumb_overlays", [])[-20:]}
+    if nh and nh in recent_ov:
+        return True
+    return False
+
+def _record_flow_story_and_hook(story_txt, hook_txt):
+    ns = _norm_flow_key(story_txt)
+    nh = str(hook_txt or "").strip().upper()
+    if ns:
+        hist = _load_used_flow_stories()
+        if not any(x.get("norm_story") == ns for x in hist):
+            hist.append({
+                "norm_story": ns,
+                "story": str(story_txt or "").strip(),
+                "hook": nh,
+                "created_at": datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d %H:%M:%S")
+            })
+            try:
+                with open(USED_FLOW_STORIES_PATH, "w", encoding="utf-8") as f:
+                    json.dump(hist, f, indent=2)
+            except Exception:
+                pass
+    if nh:
+        ov_list = db.setdefault("used_thumb_overlays", [])
+        if nh in ov_list:
+            ov_list.remove(nh)
+        ov_list.append(nh)
+        db["used_thumb_overlays"] = ov_list[-40:]
+        h_list = db.setdefault("used_headlines", [])
+        if nh not in h_list:
+            h_list.append(nh)
+            db["used_headlines"] = h_list[-60:]
+        save_db(db)
+
+def _pick_20post_unique_overlay():
+    blocked = {_norm_flow_key(x) for x in db.get("used_thumb_overlays", [])[-20:]} | {_norm_flow_key(x) for x in db.get("used_headlines", [])[-20:]}
+    fresh = [h for h in FLOW_UNIQUE_OVERLAY_HOOKS if _norm_flow_key(h) not in blocked]
+    if not fresh:
+        fresh = [h for h in FLOW_UNIQUE_OVERLAY_HOOKS if _norm_flow_key(h) not in {_norm_flow_key(x) for x in db.get("used_thumb_overlays", [])[-10:]}] or list(FLOW_UNIQUE_OVERLAY_HOOKS)
+    return random.choice(fresh)
+
+def _compose_personal_flow_story(leader_pick, q_txt):
+    p_clean = str(leader_pick.get("principle", "")).strip().rstrip(".")
+    p_low = p_clean[0].lower() + p_clean[1:] if p_clean else "steady actions outlast noise"
+    op = random.choice(_FLOW_PERSONAL_OPENERS)
+    pv = random.choice(_FLOW_PERSONAL_PIVOTS)
+    cl = random.choice(_FLOW_PERSONAL_CLOSINGS)
+    bridge = random.choice([
+        f"It clicked for me when I reflected on {leader_pick['leader']}: {p_low}.",
+        f"I kept returning to what {leader_pick['leader']} pointed out: {p_low}.",
+        f"A lesson from {leader_pick['leader']} stayed in my head: {p_low}."
+    ])
+    return f"{op} {pv} {bridge} {cl} {q_txt}"
+
 FLOW_CURATED_VAULT = [
     {
         "id": "FLOW_MODERN_MONEY",
@@ -458,7 +652,7 @@ FLOW_CURATED_VAULT = [
     {
         "id": "FLOW_LINCOLN_AXE",
         "pillar": "LEGACY",
-        "flow_style": "05_ENGRAVED_PORTRAIT_PARCHMENT",
+        "flow_style": "WARM_PARCHMENT_PORTRAIT",
         "palette": "CRIMSON_IVORY",
         "headline": "SHARPEN THE AXE BEFORE YOU SWING",
         "subtext": "Four hours of quiet preparation prevent four months of regret.",
@@ -471,7 +665,7 @@ FLOW_CURATED_VAULT = [
     {
         "id": "FLOW_FRANKL_PAUSE",
         "pillar": "SOVEREIGNTY",
-        "flow_style": "07_SACRED_GEOMETRY_SHADOW",
+        "flow_style": "SACRED_GEOMETRY_MYTHIC",
         "palette": "GLACIAL_ICE",
         "headline": "BETWEEN PROVOCATION AND REACTION LIES YOUR FREEDOM",
         "subtext": "Lose your temper, and a stranger becomes your master.",
@@ -484,7 +678,7 @@ FLOW_CURATED_VAULT = [
     {
         "id": "FLOW_ROOSEVELT_ARENA",
         "pillar": "SOVEREIGNTY",
-        "flow_style": "04_MONOCHROME_STREET_GRIT",
+        "flow_style": "MONOCHROME_GRIT_SCENE",
         "palette": "FORGE_AMBER",
         "headline": "IGNORE THE CRITICS. STAY IN THE ARENA.",
         "subtext": "People who build nothing always have plenty of advice.",
@@ -497,7 +691,7 @@ FLOW_CURATED_VAULT = [
     {
         "id": "FLOW_MANDELA_POISON",
         "pillar": "LONGEVITY",
-        "flow_style": "06_STORYBOOK_MARKER_HIGHLIGHT",
+        "flow_style": "STORYBOOK_WARM_ILLUSTRATION",
         "palette": "ROYAL_VIOLET",
         "headline": "BITTERNESS ONLY POISONS THE ONE WHO CARRIES IT",
         "subtext": "Let go of old grudges to reclaim your peace after forty.",
@@ -510,7 +704,7 @@ FLOW_CURATED_VAULT = [
     {
         "id": "FLOW_FIVE_SILENT_PLACES",
         "pillar": "PARABLES",
-        "flow_style": "08_FIVE_POINT_CHECKLIST",
+        "flow_style": "NUMBERED_CHECKLIST_POSTER",
         "palette": "IMPERIAL_GOLD",
         "headline": "5 PLACES TO STAY SILENT AT ALL COSTS:",
         "subtext": "1. When anger wants the first word. 2. When you lack full facts. 3. When baited into a fight. 4. When plans are unfinished. 5. When actions prove it better.",
@@ -523,7 +717,7 @@ FLOW_CURATED_VAULT = [
     {
         "id": "FLOW_MUSASHI_CRAFT",
         "pillar": "LEGACY",
-        "flow_style": "02_CLASSIC_OIL_CHIAROSCURO",
+        "flow_style": "CLASSIC_OIL_RELIEF",
         "palette": "IMPERIAL_GOLD",
         "headline": "MASTER ONE CRAFT DEEPLY",
         "subtext": "Deep skill in one discipline builds clarity across your entire life.",
@@ -536,7 +730,7 @@ FLOW_CURATED_VAULT = [
     {
         "id": "FLOW_MUNGER_FOLLY",
         "pillar": "FINANCE",
-        "flow_style": "03_MINIMAL_OBSIDIAN_POSTER",
+        "flow_style": "DARK_MINIMAL_TYPO",
         "palette": "GLACIAL_ICE",
         "headline": "CONSISTENTLY AVOID FOOLISH MISTAKES",
         "subtext": "Long-term advantage comes from protecting your downside first.",
@@ -584,6 +778,12 @@ def synthesize_flow_card_package(raw_key, pillar_choice="ALL", flow_style_choice
         available = [c for c in FLOW_CURATED_VAULT if (pillar_choice == "ALL" or c["pillar"] == pillar_choice)] or FLOW_CURATED_VAULT
 
     base = dict(random.choice(available))
+    unique_hook = _pick_20post_unique_overlay()
+    chosen_q = random.choice(_FLOW_PERSONAL_QUESTIONS)
+    personal_story = _compose_personal_flow_story(leader_pick, chosen_q)
+    base["headline"] = unique_hook
+    base["reflection_prompt"] = chosen_q
+    base["caption_story"] = personal_story
     used_st = db.get("used_styles", [])[-28:]
     if flow_style_choice == "AUTO":
         unused_style_keys = [k for k in FLOW_VISUAL_STYLES.keys() if k not in used_st]
@@ -603,9 +803,8 @@ def synthesize_flow_card_package(raw_key, pillar_choice="ALL", flow_style_choice
         base["flow_prompt"] = build_google_flow_image_prompt(base, resolved_style, resolved_pal, handle_str)
         return base, f"Curated Vault • {base.get('author','Wisdom')}"
 
-    default_meta = next(iter(FLOW_VISUAL_STYLES.values()))
     pillar_label = PILLAR_DEFINITIONS.get(base["pillar"], "Silent Power")
-    style_meta = FLOW_VISUAL_STYLES.get(resolved_style, default_meta)
+    style_meta = FLOW_VISUAL_STYLES.get(resolved_style, FLOW_VISUAL_STYLES["01_MODERN_WINDOW_APARTMENT"])
     pal_meta = COLOR_PALETTES.get(resolved_pal, COLOR_PALETTES["IMPERIAL_GOLD"])
 
     ai_prompt = (
@@ -650,6 +849,10 @@ def synthesize_flow_card_package(raw_key, pillar_choice="ALL", flow_style_choice
                     parsed["id"] = f"FLOW_{datetime.now().strftime('%H%M%S')}"
                     parsed["flow_style"] = resolved_style
                     parsed["palette"] = resolved_pal
+                    if _is_flow_story_too_similar(parsed.get("caption_story", ""), parsed.get("headline", "")):
+                        parsed["headline"] = unique_hook
+                        parsed["caption_story"] = personal_story
+                    _record_flow_story_and_hook(parsed.get("caption_story", ""), parsed.get("headline", ""))
                     parsed["flow_prompt"] = build_google_flow_image_prompt(parsed, resolved_style, resolved_pal, handle_str)
                     return parsed, f"Gemini AI • {leader_pick['leader']}"
             except Exception:
@@ -657,6 +860,10 @@ def synthesize_flow_card_package(raw_key, pillar_choice="ALL", flow_style_choice
     except Exception:
         pass
 
+    if _is_flow_story_too_similar(base["caption_story"], base["headline"]):
+        base["headline"] = _pick_20post_unique_overlay()
+        base["caption_story"] = _compose_personal_flow_story(leader_pick, random.choice(_FLOW_PERSONAL_QUESTIONS))
+    _record_flow_story_and_hook(base["caption_story"], base["headline"])
     base["flow_prompt"] = build_google_flow_image_prompt(base, resolved_style, resolved_pal, handle_str)
     return base, f"Curated Vault • {base.get('author','Wisdom')}"
 
@@ -686,6 +893,7 @@ def process_uploaded_flow_image(
     target_h = int(round(target_w * (h / float(w))))
     im = im.resize((target_w, target_h), Image.Resampling.LANCZOS)
 
+    # Zero-crop bottom-right sparkle removal: sample clean background patch just left of the sparkle & blend smoothly
     if clean_br_corner and bottom_crop_pct == 0:
         patch_w = int(target_w * 0.11)
         patch_h = int(target_h * 0.11)
@@ -809,7 +1017,7 @@ if not st.session_state.get("just_locked_cycle") and "active_flow_card" not in s
 next_d = get_next_post_date()
 st.markdown("""
 <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: #F8FAFC; margin-bottom: 8px;">
-    🏛️ ECHOES FLOW IMAGE STUDIO <span style="font-size: 13px; color: #38BDF8; font-family: 'JetBrains Mono', monospace; font-weight: 600;">v4.11 // FULL KEYERROR FIX, 8.0% DEFAULT WATERMARK CROP & 28 VISUAL STYLES</span>
+    🏛️ ECHOES FLOW IMAGE STUDIO <span style="font-size: 13px; color: #38BDF8; font-family: 'JetBrains Mono', monospace; font-weight: 600;">v4.11 // FLOW_VISUAL_STYLES KEYERROR FIX, 8.0% CROP & 28 STYLES</span>
 </div>
 """, unsafe_allow_html=True)
 
@@ -869,7 +1077,6 @@ if vault_hist:
         v_labels = [f"🖼️ {v.get('headline','Prompt')} — {v.get('author','')} ({v.get('flow_style','')})" for v in vault_hist]
         v_idx = st.selectbox("Select Saved Prompt", range(len(vault_hist)), format_func=lambda i: v_labels[i], key="img_vault_sel")
         if st.button("🔄 Restore Selected Prompt", key="img_vault_btn"):
-            st.session_state["just_locked_cycle"] = False
             st.session_state["active_flow_card"] = vault_hist[v_idx]
             st.session_state["active_flow_src"] = "Saved Vault"
             save_active_card_to_disk(vault_hist[v_idx], "Saved Vault")
