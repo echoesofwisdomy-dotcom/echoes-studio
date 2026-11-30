@@ -764,7 +764,7 @@ def build_google_flow_image_prompt(card_data, flow_style_key="01_MODERN_WINDOW_A
         f"TYPOGRAPHY & LAYOUT: {style_meta['typo_spec']}, rendered in {pal_meta['desc']}. "
         f"The main headline reads verbatim: \"{headline}\".{sub_clause}{auth_clause} "
         f"Positioned subtly in the top-left corner is a small, clean brand handle reading \"{handle_str}\". "
-        f"COMPOSITION & SAFE ZONE: Keep ALL text, lines, and attributions strictly within the upper and middle 82% of the frame, leaving the bottom 18% completely free of any text or lines so zero cropping is ever required. Edge-to-edge full-bleed 4:3 framing with NO outer border frames, razor-sharp accurate spelling, no text overlapping faces, strictly two arms per person, photorealistic 8k."
+        f"COMPOSITION & SAFE ZONE: Keep ALL main subjects, faces, hands, notebooks, text, lines, and attributions strictly inside the upper and middle 86% of the frame and away from the far bottom-right corner, leaving the bottom 8.5% trim band and bottom-right corner clean plain background so cropping or logo placement never cuts off any subject or text. Edge-to-edge full-bleed 4:3 framing with NO outer border frames, razor-sharp accurate spelling, no text overlapping faces, strictly two arms per person, photorealistic 8k."
     )
 
 def synthesize_flow_card_package(raw_key, pillar_choice="ALL", flow_style_choice="AUTO", palette_choice="AUTO"):
@@ -1185,7 +1185,7 @@ if not st.session_state.get("just_locked_cycle", False) and "active_flow_card" i
 
     col_cr1, col_cr2, col_cr3 = st.columns(3)
     with col_cr1:
-        wm_crop_pct = st.slider("Bottom Watermark Crop %", min_value=0.0, max_value=15.0, value=8.0, step=0.5, help="Default 8.0% crops the bottom watermark cleanly; drag higher or lower as needed.")
+        wm_crop_pct = st.slider("Bottom Watermark Crop % (Measured Sparkle Zone)", min_value=0.0, max_value=15.0, value=8.0, step=0.5, help="Default 8.0% crops the bottom watermark cleanly; drag higher or lower as needed.")
         clean_corner_on = st.checkbox("✨ Extra Corner Blend", value=False, help="Optional extra corner blend if needed.")
     with col_cr2:
         logo_pos_choice = st.selectbox("Brand Logo Placement", ["Bottom-Right (Covers Sparkle)", "Top-Right", "Top-Left", "Bottom-Left", "None"])
