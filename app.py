@@ -872,6 +872,7 @@ def synthesize_flow_card_package(raw_key, pillar_choice="ALL", flow_style_choice
 def process_uploaded_flow_image(
     pil_img,
     bottom_crop_pct=0.0,
+    right_crop_pct=0.0,
     clean_br_corner=True,
     logo_path=None,
     logo_pos="Bottom-Right (Covers Sparkle)",
@@ -883,9 +884,10 @@ def process_uploaded_flow_image(
     im = pil_img.convert("RGBA")
     w, h = im.size
 
-    if bottom_crop_pct > 0:
-        new_h = int(h * (1.0 - bottom_crop_pct))
-        im = im.crop((0, 0, w, max(100, new_h)))
+    if bottom_crop_pct > 0 or right_crop_pct > 0:
+        new_w = int(w * (1.0 - max(0.0, min(0.25, right_crop_pct))))
+        new_h = int(h * (1.0 - max(0.0, min(0.30, bottom_crop_pct))))
+        im = im.crop((0, 0, max(100, new_w), max(100, new_h)))
         w, h = im.size
 
     target_w = 1440
@@ -1185,10 +1187,11 @@ if not st.session_state.get("just_locked_cycle", False) and "active_flow_card" i
 
     col_cr1, col_cr2, col_cr3 = st.columns(3)
     with col_cr1:
-        wm_crop_pct = st.slider("Bottom Watermark Crop % (Measured Sparkle Zone)", min_value=0.0, max_value=15.0, value=8.0, step=0.5, help="Default 8.0% crops the bottom watermark cleanly; drag higher or lower as needed.")
-        clean_corner_on = st.checkbox("✨ Extra Corner Blend", value=False, help="Optional extra corner blend if needed.")
+        wm_crop_pct = st.slider("Bottom Crop %", min_value=0.0, max_value=20.0, value=10.5, step=0.5, help="Crops the bottom edge/watermark zone without affecting top text.")
+        right_crop_pct = st.slider("Right Edge Crop %", min_value=0.0, max_value=12.0, value=3.0, step=0.5, help="Trims right-edge corner sparkles cleanly.")
     with col_cr2:
         logo_pos_choice = st.selectbox("Brand Logo Placement", ["Bottom-Right (Covers Sparkle)", "Top-Right", "Top-Left", "Bottom-Left", "None"])
+        clean_corner_on = st.checkbox("✨ Extra Corner Blend", value=True, help="Blends adjacent clean background over any remaining bottom-right mark.")
     with col_cr3:
         logo_size_pct = st.slider("Logo Size %", min_value=6, max_value=20, value=10, step=1)
 
@@ -1200,6 +1203,7 @@ if not st.session_state.get("just_locked_cycle", False) and "active_flow_card" i
         final_im = process_uploaded_flow_image(
             raw_im,
             bottom_crop_pct=wm_crop_pct / 100.0,
+            right_crop_pct=right_crop_pct / 100.0,
             clean_br_corner=clean_corner_on,
             logo_path=find_active_logo_path(),
             logo_pos=logo_pos_choice,
