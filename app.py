@@ -778,6 +778,7 @@ def synthesize_flow_card_package(raw_key, pillar_choice="ALL", flow_style_choice
         available = [c for c in FLOW_CURATED_VAULT if (pillar_choice == "ALL" or c["pillar"] == pillar_choice)] or FLOW_CURATED_VAULT
 
     base = dict(random.choice(available))
+    leader_pick = random.choice(LEADER_PRINCIPLES)
     unique_hook = _pick_20post_unique_overlay()
     chosen_q = random.choice(_FLOW_PERSONAL_QUESTIONS)
     personal_story = _compose_personal_flow_story(leader_pick, chosen_q)
@@ -795,8 +796,6 @@ def synthesize_flow_card_package(raw_key, pillar_choice="ALL", flow_style_choice
     resolved_pal = base.get("palette", "IMPERIAL_GOLD") if palette_choice == "AUTO" else palette_choice
     base["flow_style"] = resolved_style
     base["palette"] = resolved_pal
-
-    leader_pick = random.choice(LEADER_PRINCIPLES)
     handle_str = get_persistent_handle()
 
     if not clean_k:
