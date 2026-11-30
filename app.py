@@ -877,7 +877,7 @@ def process_uploaded_flow_image(
     logo_path=None,
     logo_pos="Bottom-Right (Covers Sparkle)",
     logo_scale_pct=11,
-    logo_opacity=0.95,
+    logo_opacity=1.0,
     sharpness_boost=1.05,
     contrast_boost=1.04
 ):
@@ -1187,7 +1187,7 @@ if not st.session_state.get("just_locked_cycle", False) and "active_flow_card" i
 
     col_cr1, col_cr2, col_cr3 = st.columns(3)
     with col_cr1:
-        wm_crop_pct = st.slider("Bottom Crop %", min_value=0.0, max_value=20.0, value=10.5, step=0.5, help="Crops the bottom edge/watermark zone without affecting top text.")
+        wm_crop_pct = st.slider("Bottom Crop %", min_value=0.0, max_value=20.0, value=12.0, step=0.5, help="Crops the bottom edge/watermark zone without affecting top text.")
         right_crop_pct = st.slider("Right Edge Crop %", min_value=0.0, max_value=12.0, value=3.0, step=0.5, help="Trims right-edge corner sparkles cleanly.")
     with col_cr2:
         logo_pos_choice = st.selectbox("Brand Logo Placement", ["Bottom-Right (Covers Sparkle)", "Top-Right", "Top-Left", "Bottom-Left", "None"])
@@ -1207,7 +1207,8 @@ if not st.session_state.get("just_locked_cycle", False) and "active_flow_card" i
             clean_br_corner=clean_corner_on,
             logo_path=find_active_logo_path(),
             logo_pos=logo_pos_choice,
-            logo_scale_pct=logo_size_pct
+            logo_scale_pct=logo_size_pct,
+            logo_opacity=1.0
         )
         st.image(final_im, caption=f"✓ Full-Bleed Master ({final_im.size[0]}×{final_im.size[1]} — No Artificial Borders)", use_container_width=True)
 
